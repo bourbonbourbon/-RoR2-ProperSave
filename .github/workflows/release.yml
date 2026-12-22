@@ -1,34 +1,32 @@
-name: Thunderstore Release
+name: Release
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest  
+    runs-on: ubuntu-latest
     steps:
-          
+
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
       with:
         fetch-depth: 0
 
-    - uses: actions/setup-dotnet@v4
+    - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
       with:
         dotnet-version: 8.0.x
     - name: Build
       run: dotnet build . --configuration Release /p:PackageOutputPath=../ReleaseOutput /p:OutputPath=../ReleaseOutput
 
     - name: Install TCLI
-      run: dotnet tool install --global tcli
+      run: dotnet tool install --global tcli --version 0.2.4
 
     - name: Build the mod zip file
       run: tcli build --config-path ./thunderstore.toml
 
     - name: Upload binaries to release
-      uses: svenstaro/upload-release-action@v2
+      uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # 2.11.5
       with:
         file: build/*.zip
         file_glob: true
