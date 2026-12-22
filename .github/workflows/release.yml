@@ -29,4 +29,5 @@ jobs:
       uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # 2.11.5
       with:
         file: build/*.zip
+        tag: ${{ github.ref }}
         file_glob: true
