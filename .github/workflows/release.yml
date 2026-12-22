@@ -30,4 +30,5 @@ jobs:
       with:
         file: build/*.zip
         tag: ${{ github.ref }}
+        release_name: ${{ github.ref_name }}
         file_glob: true
